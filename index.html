@@ -2,70 +2,72 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Every Grain</title>
-    <style>html,body{background:#2b1b3d;justify-content:center;align-items:center;height:100%;margin:0;padding:0;font-family:monospace;display:flex}#stage{max-width:100vw;max-height:100vh;position:relative}canvas{image-rendering:pixelated;cursor:pointer;max-width:100vw;max-height:100vh;display:block}#hud{text-align:center;color:#ffd98e;text-shadow:0 1px #2b1b3d;pointer-events:none;-webkit-user-select:none;user-select:none;position:absolute;top:8px;left:0;right:0}#count{letter-spacing:1px;font-size:28px;font-weight:700;display:block}#count[data-state=loading],#count[data-state=error]{font-size:16px;font-weight:400}#count-label{opacity:.8;font-size:12px}#count-exact{opacity:.75;letter-spacing:1px;font-size:13px;display:block}#count-exact[hidden]{display:none}#rate{opacity:.85;margin-top:2px;font-size:14px;display:block}#day{letter-spacing:2px;margin-top:2px;font-size:13px;display:block}#jar{opacity:.8;font-size:12px;display:block}#wave-badge{color:#fff7d6;letter-spacing:1px;text-shadow:0 0 6px #f6a860cc;background:#f6a86047;border:1px solid #ffd98e;margin-top:5px;padding:3px 10px;font-size:13px;font-weight:700;animation:1.1s ease-in-out infinite wave-badge-pulse;display:inline-block}#wave-badge[hidden]{display:none}#rate[data-wave=true]{color:#fff7d6;text-shadow:0 0 6px #f6a860}@keyframes wave-badge-pulse{0%,to{opacity:1}50%{opacity:.72}}#tide-button{pointer-events:auto;color:#2b1b3d;font:inherit;cursor:pointer;background:#ffd98e;border:none;margin-top:6px;padding:8px 14px;font-weight:700}#tide-preview{opacity:.8;margin-top:4px;font-size:12px;font-style:italic;display:block}#tide-overlay{color:#ffd98e;text-align:center;background:#180c2ed1;justify-content:center;align-items:center;display:flex;position:absolute;inset:0}#tide-overlay[hidden]{display:none}#tide-panel{max-width:340px;max-height:100%;padding:12px;overflow-y:auto}#tide-title{letter-spacing:2px;margin:0 0 8px;font-size:22px}#tide-panel p{margin:4px 0;font-size:13px}.pearl-heading{letter-spacing:2px;margin:14px 0 2px;font-size:13px}.pearl-note{opacity:.7;font-style:italic}#pearl-balance{font-weight:700}#pearl-list{text-align:left;margin:8px 0;padding:0;list-style:none}#next-day{color:#2b1b3d;font:inherit;cursor:pointer;background:#ffd98e;border:none;margin-top:10px;padding:8px 14px;font-weight:700}#away-overlay{color:#ffd98e;text-align:center;background:#180c2ed1;justify-content:center;align-items:center;display:flex;position:absolute;inset:0}#away-overlay[hidden]{display:none}#away-panel{max-width:340px;padding:12px}#away-title{letter-spacing:2px;margin:0 0 8px;font-size:22px}#away-panel p{margin:4px 0;font-size:13px}#away-panel p[hidden]{display:none}#away-back{color:#2b1b3d;font:inherit;cursor:pointer;background:#ffd98e;border:none;margin-top:10px;padding:8px 14px;font-weight:700}#beach-progress{opacity:.7;font-size:11px;display:block}#endless-badge{color:#ffd98e;letter-spacing:1px;opacity:.9;border:1px solid #ffd98e73;margin-top:5px;padding:2px 10px;font-size:12px;display:inline-block}#endless-badge[hidden]{display:none}#lastgrain-overlay{color:#ffd98e;text-align:center;background:#180c2ed1;justify-content:center;align-items:center;display:flex;position:absolute;inset:0}#lastgrain-overlay[hidden]{display:none}#lastgrain-panel{max-width:360px;max-height:100%;padding:12px;overflow-y:auto}#lastgrain-canvas{image-rendering:pixelated;cursor:default;border:1px solid #ffd98e4d;margin:0 auto 10px;display:block}#lastgrain-title{letter-spacing:2px;margin:0 0 8px;font-size:22px}#lastgrain-panel p{margin:4px 0;font-size:13px}#lastgrain-endless-line{opacity:.8;font-style:italic}#lastgrain-continue{color:#2b1b3d;font:inherit;cursor:pointer;background:#ffd98e;border:none;margin-top:10px;padding:8px 14px;font-weight:700}#mute-toggle{color:#ffd98e;font:inherit;cursor:pointer;opacity:.85;-webkit-user-select:none;user-select:none;background:0 0;border:1px solid #ffd98e66;padding:4px 8px;font-size:12px;position:absolute;top:8px;left:8px}#mute-toggle[aria-pressed=true]{opacity:.55}#shop{color:#ffd98e;text-align:left;-webkit-user-select:none;user-select:none;background:#2b1b3de0;border-left:2px solid #ffd98e33;flex-direction:column;width:264px;font-size:12px;display:flex;position:absolute;top:0;bottom:0;right:0}#shop-header{letter-spacing:2px;justify-content:space-between;align-items:center;padding:8px 10px;font-weight:700;display:flex}#shop-toggle{color:#ffd98e;font:inherit;cursor:pointer;background:0 0;border:1px solid #ffd98e66;width:24px}#shop[data-open=false] #shop-list{display:none}#shop-list{margin:0;padding:0 8px 8px;list-style:none;overflow-y:auto}.shop-row{border-top:1px solid #ffd98e21;justify-content:space-between;align-items:center;gap:8px;padding:8px 4px;display:flex}.shop-info{flex-direction:column;gap:2px;min-width:0;display:flex}.shop-name{font-weight:700}.shop-desc{opacity:.7;font-style:italic}.shop-stats{opacity:.85}.shop-buy{color:#2b1b3d;font:inherit;cursor:pointer;overflow-wrap:anywhere;background:#ffd98e;border:none;max-width:112px;padding:6px 8px;font-weight:700}.shop-buy:disabled{color:#ffd98e59;cursor:default;background:0 0;border:1px solid #ffd98e33}.floater{color:#ffd98e;text-shadow:0 1px #2b1b3d;pointer-events:none;font-weight:700;animation:.8s ease-out forwards float-up;position:absolute;transform:translate(-50%,-100%)}.floater-golden{color:#fff7d6;text-shadow:0 0 6px #f6a860,0 1px #2b1b3d;font-size:18px;animation:1.4s ease-out forwards float-up}#golden-toast{color:#ffd98e;letter-spacing:1px;white-space:nowrap;opacity:0;pointer-events:none;-webkit-user-select:none;user-select:none;background:#2b1b3de6;border:1px solid #ffd98e73;padding:8px 14px;font-size:14px;transition:opacity .35s;position:absolute;bottom:12%;left:50%;transform:translate(-50%)}#golden-toast.show{opacity:1}@keyframes float-up{0%{opacity:1;margin-top:0}to{opacity:0;margin-top:-32px}}</style>
-    <script type="module" crossorigin src="./index-C9Blmxth.js"></script>
+    <style>html,body{background:#2b1b3d;height:100%;margin:0;padding:0;font-family:monospace;overflow:hidden}#app{height:100dvh;display:flex}#stage{background:#e8b06f;flex:auto;min-width:0;min-height:0;position:relative;overflow:hidden}canvas#beach{image-rendering:pixelated;cursor:pointer;touch-action:manipulation;display:block}body[data-layout=portrait] #app{display:block;position:relative}body[data-layout=portrait] #stage{height:calc(100% - 56px)}#hud{text-align:center;color:#ffd98e;text-shadow:0 1px #2b1b3d;pointer-events:none;-webkit-user-select:none;user-select:none;position:absolute;top:8px;left:0;right:0}body[data-layout=portrait] #hud{top:calc(8px + env(safe-area-inset-top,0px))}#count{letter-spacing:1px;font-size:24px;font-weight:700;display:block}#stage[data-k="1"] #count{font-size:22px}#stage[data-k="2"] #count{font-size:24px}#stage[data-k="3"] #count{font-size:28px}#stage[data-k="4"] #count{font-size:30px}#stage[data-k="5"] #count{font-size:32px}#stage[data-k="6"] #count{font-size:34px}#count[data-state=loading],#count[data-state=error]{font-size:16px;font-weight:400}#count-label{opacity:.8;font-size:12px}#count-exact{opacity:.75;letter-spacing:1px;font-size:13px;display:block}#count-exact[hidden]{display:none}#rate{opacity:.85;margin-top:2px;font-size:14px;display:block}#day{letter-spacing:2px;margin-top:2px;font-size:13px;display:block}#jar{opacity:.8;font-size:12px;display:block}#wave-badge{color:#fff7d6;letter-spacing:1px;text-shadow:0 0 6px #f6a860cc;background:#f6a86047;border:1px solid #ffd98e;margin-top:5px;padding:3px 10px;font-size:13px;font-weight:700;animation:1.1s ease-in-out infinite wave-badge-pulse;display:inline-block}#wave-badge[hidden]{display:none}#rate[data-wave=true]{color:#fff7d6;text-shadow:0 0 6px #f6a860}@keyframes wave-badge-pulse{0%,to{opacity:1}50%{opacity:.72}}#tide-button{pointer-events:auto;color:#2b1b3d;font:inherit;cursor:pointer;background:#ffd98e;border:none;margin-top:6px;padding:8px 14px;font-weight:700}#tide-preview{opacity:.8;margin-top:4px;font-size:12px;font-style:italic;display:block}#tide-overlay,#away-overlay,#lastgrain-overlay{z-index:30;color:#ffd98e;text-align:center;background:#180c2ed1;justify-content:center;align-items:center;display:flex;position:fixed;inset:0}#tide-overlay[hidden],#away-overlay[hidden],#lastgrain-overlay[hidden]{display:none}#tide-panel,#away-panel,#lastgrain-panel{max-width:min(420px,92vw);max-height:86vh;padding:12px;overflow-y:auto}#tide-title,#away-title,#lastgrain-title{letter-spacing:2px;margin:0 0 8px;font-size:22px}#tide-panel p,#away-panel p,#lastgrain-panel p{margin:4px 0;font-size:13px}#away-panel p[hidden]{display:none}.pearl-heading{letter-spacing:2px;margin:14px 0 2px;font-size:13px}.pearl-note{opacity:.7;font-style:italic}#pearl-balance{font-weight:700}#pearl-list{text-align:left;margin:8px 0;padding:0;list-style:none}#next-day,#away-back,#lastgrain-continue{color:#2b1b3d;font:inherit;cursor:pointer;background:#ffd98e;border:none;margin-top:10px;padding:8px 14px;font-weight:700}#beach-progress{opacity:.7;font-size:11px;display:block}#endless-badge{color:#ffd98e;letter-spacing:1px;opacity:.9;border:1px solid #ffd98e73;margin-top:5px;padding:2px 10px;font-size:12px;display:inline-block}#endless-badge[hidden]{display:none}#lastgrain-canvas{width:min(320px,78vw);height:auto;image-rendering:pixelated;cursor:default;border:1px solid #ffd98e4d;margin:0 auto 10px;display:block}#lastgrain-endless-line{opacity:.8;font-style:italic}#mute-toggle{color:#ffd98e;font:inherit;cursor:pointer;opacity:.85;-webkit-user-select:none;user-select:none;background:0 0;border:1px solid #ffd98e66;padding:4px 8px;font-size:12px;position:absolute;top:8px;left:8px}#mute-toggle[aria-pressed=true]{opacity:.55}body[data-layout=portrait] #mute-toggle{top:calc(8px + env(safe-area-inset-top,0px));min-width:44px;min-height:44px}#shop{color:#ffd98e;text-align:left;-webkit-user-select:none;user-select:none;background:#2b1b3de0;border-left:2px solid #ffd98e33;flex-direction:column;flex:none;width:264px;font-size:12px;display:flex}#shop[data-open=false]{width:40px}body[data-layout=portrait] #shop{z-index:20;border-top:2px solid #ffd98e33;border-left:none;width:auto;height:56px;position:absolute;bottom:0;left:0;right:0}body[data-layout=portrait] #shop[data-open=true]{height:45vh}#shop-header{letter-spacing:2px;justify-content:space-between;align-items:center;gap:6px;padding:8px 10px;font-weight:700;display:flex}#shop-owned{letter-spacing:0;opacity:.8;font-weight:400}body[data-layout=portrait] #shop-header{min-height:44px}#shop-toggle{color:#ffd98e;font:inherit;cursor:pointer;background:0 0;border:1px solid #ffd98e66;min-width:24px}body[data-layout=portrait] #shop-toggle{min-width:44px;min-height:44px}#shop[data-open=false] #shop-list{display:none}#shop-list{margin:0;padding:0 8px 8px;list-style:none;overflow-y:auto}.shop-row{border-top:1px solid #ffd98e21;justify-content:space-between;align-items:center;gap:8px;padding:8px 4px;display:flex}.shop-info{flex-direction:column;gap:2px;min-width:0;display:flex}.shop-name{font-weight:700}.shop-desc{opacity:.7;font-style:italic}.shop-stats{opacity:.85}.shop-buy{color:#2b1b3d;font:inherit;cursor:pointer;overflow-wrap:anywhere;background:#ffd98e;border:none;max-width:112px;padding:6px 8px;font-weight:700}.shop-buy:disabled{color:#ffd98e59;cursor:default;background:0 0;border:1px solid #ffd98e33}.floater{color:#ffd98e;text-shadow:0 1px #2b1b3d;pointer-events:none;font-weight:700;animation:.8s ease-out forwards float-up;position:absolute;transform:translate(-50%,-100%)}.floater-golden{color:#fff7d6;text-shadow:0 0 6px #f6a860,0 1px #2b1b3d;font-size:18px;animation:1.4s ease-out forwards float-up}#golden-toast{color:#ffd98e;letter-spacing:1px;white-space:nowrap;opacity:0;pointer-events:none;-webkit-user-select:none;user-select:none;background:#2b1b3de6;border:1px solid #ffd98e73;padding:8px 14px;font-size:14px;transition:opacity .35s;position:absolute;bottom:12%;left:50%;transform:translate(-50%)}#golden-toast.show{opacity:1}@keyframes float-up{0%{opacity:1;margin-top:0}to{opacity:0;margin-top:-32px}}</style>
+    <script type="module" crossorigin src="./index-C7QLtST7.js"></script>
   </head>
-  <body>
-    <main id="stage">
-      <canvas id="beach" width="640" height="360"></canvas>
-      <div id="hud">
-        <span id="count" data-state="loading">gathering sand…</span>
-        <span id="count-exact" hidden></span>
-        <span id="count-label">grains counted</span>
-        <span id="rate">… grains/sec</span>
-        <span id="day">Day 1</span>
-        <span id="jar"></span>
-        <span id="beach-progress"></span>
-        <span id="endless-badge" hidden></span>
-        <span id="wave-badge" hidden></span>
-        <button id="tide-button" type="button" hidden>Let the tide come.</button>
-        <span id="tide-preview" hidden></span>
-      </div>
-      <button id="mute-toggle" type="button" aria-pressed="false">sound: on</button>
-      <div id="tide-overlay" hidden>
-        <div id="tide-panel">
-          <h2 id="tide-title">The tide came.</h2>
-          <p id="tide-day-line"></p>
-          <p id="tide-count-line"></p>
-          <p id="tide-pearl-line"></p>
-          <h3 class="pearl-heading">pearl upgrades</h3>
-          <p class="pearl-note">the tide cannot take these.</p>
-          <p id="pearl-balance"></p>
-          <ul id="pearl-list"></ul>
-          <button id="next-day" type="button"></button>
+  <body data-layout="landscape">
+    <main id="app">
+      <div id="stage">
+        <canvas id="beach" width="320" height="180"></canvas>
+        <div id="hud">
+          <span id="count" data-state="loading">gathering sand…</span>
+          <span id="count-exact" hidden></span>
+          <span id="count-label">grains counted</span>
+          <span id="rate">… grains/sec</span>
+          <span id="day">Day 1</span>
+          <span id="jar"></span>
+          <span id="beach-progress"></span>
+          <span id="endless-badge" hidden></span>
+          <span id="wave-badge" hidden></span>
+          <button id="tide-button" type="button" hidden>Let the tide come.</button>
+          <span id="tide-preview" hidden></span>
         </div>
-      </div>
-      <div id="golden-toast" role="status"></div>
-      <div id="lastgrain-overlay" hidden>
-        <div id="lastgrain-panel">
-          <canvas id="lastgrain-canvas" width="320" height="180"></canvas>
-          <h2 id="lastgrain-title">The last grain.</h2>
-          <p id="lastgrain-counted-line"></p>
-          <p id="lastgrain-day-line"></p>
-          <p id="lastgrain-endless-line"></p>
-          <button id="lastgrain-continue" type="button">Keep counting.</button>
-        </div>
-      </div>
-      <div id="away-overlay" hidden>
-        <div id="away-panel">
-          <h2 id="away-title">While you were away…</h2>
-          <p id="away-time-line"></p>
-          <p id="away-grains-line"></p>
-          <p id="away-jar-line"></p>
-          <p id="away-cap-line"></p>
-          <p id="away-tide-line"></p>
-          <button id="away-back" type="button">Back to the beach.</button>
-        </div>
+        <button id="mute-toggle" type="button" aria-pressed="false">sound: on</button>
+        <div id="golden-toast" role="status"></div>
       </div>
       <aside id="shop" data-open="true">
         <div id="shop-header">
-          <span>tools</span>
+          <span>tools <span id="shop-owned"></span></span>
           <button id="shop-toggle" type="button" aria-label="toggle tool shop">–</button>
         </div>
         <ul id="shop-list"></ul>
       </aside>
     </main>
+    <div id="tide-overlay" hidden>
+      <div id="tide-panel">
+        <h2 id="tide-title">The tide came.</h2>
+        <p id="tide-day-line"></p>
+        <p id="tide-count-line"></p>
+        <p id="tide-pearl-line"></p>
+        <h3 class="pearl-heading">pearl upgrades</h3>
+        <p class="pearl-note">the tide cannot take these.</p>
+        <p id="pearl-balance"></p>
+        <ul id="pearl-list"></ul>
+        <button id="next-day" type="button"></button>
+      </div>
+    </div>
+    <div id="lastgrain-overlay" hidden>
+      <div id="lastgrain-panel">
+        <canvas id="lastgrain-canvas" width="320" height="180"></canvas>
+        <h2 id="lastgrain-title">The last grain.</h2>
+        <p id="lastgrain-counted-line"></p>
+        <p id="lastgrain-day-line"></p>
+        <p id="lastgrain-endless-line"></p>
+        <button id="lastgrain-continue" type="button">Keep counting.</button>
+      </div>
+    </div>
+    <div id="away-overlay" hidden>
+      <div id="away-panel">
+        <h2 id="away-title">While you were away…</h2>
+        <p id="away-time-line"></p>
+        <p id="away-grains-line"></p>
+        <p id="away-jar-line"></p>
+        <p id="away-cap-line"></p>
+        <p id="away-tide-line"></p>
+        <button id="away-back" type="button">Back to the beach.</button>
+      </div>
+    </div>
   </body>
 </html>
